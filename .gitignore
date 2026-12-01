@@ -1,0 +1,6 @@
+# Keep raw participant CSV with plaintext phone numbers private
+*.csv
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

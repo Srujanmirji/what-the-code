@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHAT THE CODE?! 2K26 — E-Certificate Portal | Developers Club, JCET</title>
+  <meta name="description" content="Download and verify your official E-Certificate of Participation for WHAT THE CODE?! 2K26 Vibe Coding Workshop by Developers Club, JCET Hubballi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Decorative halftone corners -->
+  <div class="halftone halftone-tl" aria-hidden="true"></div>
+  <div class="halftone halftone-tr" aria-hidden="true"></div>
+
+  <!-- Top Institutional Bar -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand-left">
+        <span class="jgi-badge" aria-hidden="true">JGI</span>
+        <div class="college-text">
+          <span class="college-name">JAIN COLLEGE OF ENGINEERING AND TECHNOLOGY</span>
+          <span class="college-city">HUBBALLI</span>
+        </div>
+      </div>
+      <div class="brand-right">
+        <span class="devclub-badge">
+          <span class="code-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span>DEVELOPERS CLUB</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="presents-pill">DEVELOPERS CLUB PRESENTS</div>
+
+      <div class="title-lockup">
+        <svg class="sparkle sparkle-left" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 2L21.5 14.5L34 18L21.5 21.5L18 34L14.5 21.5L2 18L14.5 14.5L18 2Z" fill="#D4FF00" stroke="#0E0E10" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+
+        <h1 class="main-title" aria-label="What The Code 2K26">
+          <span class="title-text">WHAT THE CODE?!</span>
+          <span class="year-sticker">2K26</span>
+        </h1>
+
+        <svg class="bolt bolt-right" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+          <path d="M24 2L4 27H19L15 46L36 20H21L24 2Z" fill="#FF1E8E" stroke="#0E0E10" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="subtitle-stack">
+        <span class="workshop-tag">VIBE CODING WORKSHOP</span>
+        <span class="portal-ribbon">E-CERTIFICATE PORTAL</span>
+      </div>
+
+      <p class="event-meta">
+        1–2 December 2026 &nbsp;·&nbsp; Organized by Developers Club, JCET
+      </p>
+    </section>
+
+    <!-- Mode Tabs + Lookup / Verify Card -->
+    <section class="lookup-section container" id="lookupSection">
+      <div class="zine-card lookup-card">
+        <div class="card-corner-sticker" id="cornerSticker" aria-hidden="true">CLAIM YOURS</div>
+
+        <!-- Mode Switcher -->
+        <div class="mode-tabs" role="tablist" aria-label="Portal Mode">
+          <button
+            type="button"
+            role="tab"
+            id="tabClaim"
+            class="mode-tab active"
+            aria-selected="true"
+            aria-controls="panelClaim"
+          >
+            Download Certificate
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tabVerify"
+            class="mode-tab"
+            aria-selected="false"
+            aria-controls="panelVerify"
+          >
+            Verify ID
+          </button>
+        </div>
+
+        <!-- Panel 1: Claim by Mobile Number -->
+        <div id="panelClaim" role="tabpanel" aria-labelledby="tabClaim">
+          <h2 class="card-heading">Download Your Certificate</h2>
+          <p class="card-subtext">
+            Enter the <strong>10-digit mobile number</strong> you used during workshop registration.
+          </p>
+
+          <form id="lookupForm" class="lookup-form" novalidate autocomplete="off">
+            <label for="mobileInput" class="sr-only">Registered Mobile Number</label>
+            <div class="input-group">
+              <span class="phone-prefix" aria-hidden="true">+91</span>
+              <input
+                type="tel"
+                id="mobileInput"
+                name="mobile"
+                inputmode="numeric"
+                placeholder="e.g. 98765 43210"
+                maxlength="16"
+                aria-describedby="formFeedback"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-lime btn-submit" id="lookupBtn">
+              <span>FIND MY CERTIFICATE</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" fill="#0E0E10"/>
+              </svg>
+            </button>
+          </form>
+
+          <div id="formFeedback" class="feedback-box" role="alert" aria-live="polite" hidden></div>
+
+          <div class="helper-chips" aria-hidden="true">
+            <span class="chip">INSTANT HD PNG</span>
+            <span class="chip">PRINT-READY PDF</span>
+            <span class="chip">ADD TO LINKEDIN</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Verify by Certificate ID -->
+        <div id="panelVerify" role="tabpanel" aria-labelledby="tabVerify" hidden>
+          <h2 class="card-heading">Verify a Certificate</h2>
+          <p class="card-subtext">
+            Enter a <strong>Certificate ID</strong> (e.g. <code>WTC26-001</code>) to confirm its authenticity.
+          </p>
+
+          <form id="verifyForm" class="lookup-form" novalidate autocomplete="off">
+            <label for="verifyIdInput" class="sr-only">Certificate ID</label>
+            <div class="input-group">
+              <span class="phone-prefix" aria-hidden="true">ID</span>
+              <input
+                type="text"
+                id="verifyIdInput"
+                name="certId"
+                placeholder="WTC26-001"
+                maxlength="16"
+                aria-describedby="verifyFeedback"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-pink btn-submit" id="verifyBtn">
+              <span>VERIFY AUTHENTICITY</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </button>
+          </form>
+
+          <div id="verifyFeedback" class="feedback-box" role="alert" aria-live="polite" hidden></div>
+
+          <!-- Verification Result Card -->
+          <div id="verifyResult" class="verify-result" hidden>
+            <div class="verify-badge-row">
+              <span class="verified-pill">✓ AUTHENTIC CERTIFICATE</span>
+              <span class="meta-badge meta-id" id="verifiedCertId">WTC26-001</span>
+            </div>
+
+            <div class="verify-details">
+              <div class="verify-row">
+                <span class="verify-label">Recipient</span>
+                <strong class="verify-value verify-name" id="verifiedName">—</strong>
+              </div>
+              <div class="verify-row">
+                <span class="verify-label">Department</span>
+                <span class="verify-value" id="verifiedBranchSem">—</span>
+              </div>
+              <div class="verify-row">
+                <span class="verify-label">Workshop</span>
+                <span class="verify-value">WHAT THE CODE?! 2K26 — Vibe Coding Workshop</span>
+              </div>
+              <div class="verify-row">
+                <span class="verify-label">Issued By</span>
+                <span class="verify-value">Developers Club, JCET Hubballi · 1–2 Dec 2026</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-copy-verify" id="copyVerifyLinkBtn">
+              Copy Verification Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificate Preview & Download Stage -->
+    <section class="result-section container" id="resultSection" hidden>
+      <div class="zine-card result-card">
+        <div class="result-header">
+          <div class="participant-info">
+            <span class="verified-pill">✓ VERIFIED PARTICIPANT</span>
+            <h2 class="participant-name" id="displayName">—</h2>
+            <div class="participant-meta">
+              <span class="meta-badge" id="displayBranchSem">—</span>
+              <span class="meta-badge meta-id" id="displayCertId">ID: —</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetBtn">
+            ← Check Another
+          </button>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-loading" id="canvasLoading">
+            <div class="spinner"></div>
+            <span>Generating your high-res certificate…</span>
+          </div>
+          <canvas id="certCanvas" aria-label="Generated E-Certificate preview"></canvas>
+        </div>
+
+        <!-- Primary Downloads -->
+        <div class="download-bar">
+          <button type="button" class="btn btn-lime btn-dl" id="downloadPngBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>DOWNLOAD PNG (HD)</span>
+          </button>
+
+          <button type="button" class="btn btn-pink btn-dl" id="downloadPdfBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 18 15 15"/>
+            </svg>
+            <span>DOWNLOAD PDF</span>
+          </button>
+        </div>
+
+        <!-- Share & LinkedIn Actions -->
+        <div class="share-bar">
+          <a
+            id="linkedinBtn"
+            class="btn btn-linkedin"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+            <span>Add to LinkedIn</span>
+          </a>
+
+          <button type="button" class="btn btn-dark" id="shareBtn" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span>Share Image</span>
+          </button>
+
+          <button type="button" class="btn btn-ghost btn-caption" id="copyCaptionBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy Post Caption</span>
+          </button>
+        </div>
+
+        <p class="share-note">
+          Proud of what you built? Share your certificate &amp; tag <strong>Developers Club, JCET</strong>!
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Torn-Paper Dark Footer -->
+  <footer class="torn-footer">
+    <div class="torn-edge" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,44 L0,22 L48,14 L96,26 L152,10 L215,24 L278,12 L340,28 L412,15 L485,25 L550,9 L622,22 L695,14 L768,27 L835,11 L910,24 L982,13 L1055,26 L1128,12 L1200,23 L1275,10 L1352,25 L1405,15 L1440,22 L1440,44 Z" fill="#0E0E10"/>
+      </svg>
+    </div>
+
+    <div class="footer-content container">
+      <div class="footer-tagline">
+        <svg class="crown-icon" width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+          <path d="M2 19L4 6L10 12L14 3L18 12L24 6L26 19H2Z" stroke="#D4FF00" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <span>NO EXPERIENCE. NO LIMITS. JUST VIBES.</span>
+      </div>
+
+      <div class="footer-contacts">
+        <span class="contact-label">NEED HELP OR A NAME CORRECTION? CONTACT:</span>
+        <div class="contact-links">
+          <a href="tel:+919663341218">SRUJAN: 96633 41218</a>
+          <span class="divider" aria-hidden="true">|</span>
+          <a href="tel:+917483462669">ZEESHAN: 74834 62669</a>
+        </div>
+      </div>
+
+      <p class="footer-copy">
+        © 2026 Developers Club · Jain College of Engineering and Technology, Hubballi
+      </p>
+    </div>
+  </footer>
+
+  <!-- jsPDF for full-bleed print-ready PDF export -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <!-- Participant registry (hashed mobile keys) -->
+  <script src="data/participants.js"></script>
+  <!-- Certificate lookup, verification, confetti & export -->
+  <script src="app.js"></script>
+</body>
+</html>
